@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santa Luzia Distribuidora — Nutrição Clínica de Qualidade</title>
+  <meta name="description" content="Distribuidora especializada em fórmulas nutricionais, leites especiais e produtos de nutrição clínica. Atendimento a hospitais, farmácias e licitações públicas em toda a região Norte.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #0B6B4F;
+      --primary-light: #0D8A65;
+      --primary-dark: #074D3A;
+      --accent: #F5A623;
+      --accent-light: #FFD580;
+      --bg-light: #F8FAFB;
+      --bg-card: #FFFFFF;
+      --text-dark: #1A2332;
+      --text-medium: #4A5568;
+      --text-light: #718096;
+      --white: #FFFFFF;
+      --shadow-sm: 0 2px 8px rgba(11,107,79,0.08);
+      --shadow-md: 0 8px 24px rgba(11,107,79,0.12);
+      --shadow-lg: 0 16px 48px rgba(11,107,79,0.16);
+      --radius: 16px;
+      --radius-sm: 8px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-light);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .reveal-scale { opacity: 0; transform: scale(0.9); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 40px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+      background: transparent;
+    }
+    header.scrolled {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-sm);
+    }
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    header .logo img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+    header .logo span {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      transition: var(--transition);
+      line-height: 1.2;
+    }
+    header.scrolled .logo span { color: var(--primary-dark); }
+    nav { display: flex; align-items: center; gap: 32px; }
+    nav a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      transition: var(--transition);
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+    nav a:hover::after { width: 100%; }
+    nav a:hover { color: var(--white); }
+    header.scrolled nav a { color: var(--text-medium); }
+    header.scrolled nav a:hover { color: var(--primary); }
+
+    .btn-header {
+      padding: 8px 20px;
+      background: var(--accent);
+      color: var(--text-dark) !important;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .btn-header:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(245,166,35,0.4); }
+    .btn-header::after { display: none !important; }
+
+    .btn-header-blue {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 20px;
+      background: #2563EB;
+      color: var(--white) !important;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 2px 10px rgba(37,99,235,0.3);
+    }
+    .btn-header-blue:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,99,235,0.45); background: #1D4ED8; }
+    .btn-header-blue::after { display: none !important; }
+    .btn-header-blue i { font-size: 16px; }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1001;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 26px;
+      height: 2.5px;
+      background: var(--white);
+      border-radius: 3px;
+      transition: var(--transition);
+    }
+    header.scrolled .menu-toggle span { background: var(--text-dark); }
+    .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('banner-nutricionista.png') center/cover no-repeat;
+      opacity: 0.15;
+      animation: gradientMove 8s ease infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(to top, var(--bg-light), transparent);
+    }
+    .hero-bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.2;
+      animation: float 6s ease-in-out infinite;
+    }
+    .hero-bg-shape.green {
+      width: 500px; height: 500px;
+      background: var(--primary-light);
+      top: -100px; right: -100px;
+      animation-delay: 0s;
+    }
+    .hero-bg-shape.yellow {
+      width: 350px; height: 350px;
+      background: var(--accent);
+      bottom: 50px; left: -80px;
+      animation-delay: 3s;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 60px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-text { animation: fadeInLeft 1s ease both; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50px;
+      color: var(--accent-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-badge i { font-size: 14px; }
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 .highlight {
+      color: var(--accent);
+      position: relative;
+      display: inline-block;
+    }
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 36px;
+      font-weight: 400;
+      line-height: 1.8;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: var(--accent);
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(245,166,35,0.5); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      transition: var(--transition);
+      backdrop-filter: blur(10px);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.5); }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .hero-stat { text-align: left; }
+    .hero-stat .number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hero-stat .label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .hero-image {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeInRight 1s ease 0.3s both;
+    }
+    .hero-image img {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      object-fit: cover;
+    }
+    .hero-image .floating-card {
+      position: absolute;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: float 4s ease-in-out infinite;
+    }
+    .hero-image .floating-card.card-1 {
+      bottom: 30px;
+      left: -30px;
+      animation-delay: 0s;
+    }
+    .hero-image .floating-card.card-2 {
+      top: 30px;
+      right: -20px;
+      animation-delay: 2s;
+    }
+    .floating-card .fc-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .fc-icon.green { background: rgba(11,107,79,0.1); color: var(--primary); }
+    .fc-icon.yellow { background: rgba(245,166,35,0.15); color: var(--accent); }
+    .floating-card .fc-text { font-size: 0.8rem; }
+    .floating-card .fc-text strong { display: block; color: var(--text-dark); font-weight: 700; }
+    .floating-card .fc-text span { color: var(--text-light); }
+
+    /* ===== SECTION COMMON ===== */
+    .section {
+      padding: 100px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      background: rgba(11,107,79,0.08);
+      color: var(--primary);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .section-title .accent { color: var(--primary); }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-medium);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ===== SOBRE ===== */
+    .sobre { background: var(--white); }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .sobre-image {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .sobre-image img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+    .sobre-image .experience-badge {
+      position: absolute;
+      bottom: 24px;
+      right: -24px;
+      background: var(--accent);
+      color: var(--text-dark);
+      padding: 20px 28px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .experience-badge .number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .experience-badge .text {
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .sobre-content h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+    .sobre-content p {
+      color: var(--text-medium);
+      margin-bottom: 24px;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .sobre-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .sobre-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--bg-light);
+      border-radius: var(--radius-sm);
+    }
+    .sobre-feature i { color: var(--primary); font-size: 18px; }
+    .sobre-feature span { font-size: 0.875rem; font-weight: 500; color: var(--text-dark); }
+
+    /* ===== MISSÃO VISÃO VALORES ===== */
+    .mvv { background: var(--bg-light); }
+    .mvv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .mvv-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .mvv-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+      transform-origin: left;
+    }
+    .mvv-card:hover::before { transform: scaleX(1); }
+    .mvv-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .mvv-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 32px;
+    }
+    .mvv-card:nth-child(1) .mvv-icon { background: rgba(11,107,79,0.1); color: var(--primary); }
+    .mvv-card:nth-child(2) .mvv-icon { background: rgba(245,166,35,0.12); color: var(--accent); }
+    .mvv-card:nth-child(3) .mvv-icon { background: rgba(11,107,79,0.08); color: var(--primary); }
+    .mvv-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+    .mvv-card p {
+      color: var(--text-medium);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    /* ===== PRODUTOS ===== */
+    .produtos { background: var(--white); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--bg-light);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+    }
+    .product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .product-card .product-info {
+      padding: 20px;
+    }
+    .product-card .product-info h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .product-card .product-info p {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--accent);
+      color: var(--text-dark);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    /* ===== DIFERENCIAIS ===== */
+    .diferenciais { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); }
+    .diferenciais .section-tag { background: rgba(255,255,255,0.15); color: var(--accent-light); }
+    .diferenciais .section-title { color: var(--white); }
+    .diferenciais .section-subtitle { color: rgba(255,255,255,0.7); }
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .diff-card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: var(--transition);
+    }
+    .diff-card:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,0.25);
+    }
+    .diff-card .diff-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: var(--accent-light);
+      margin-bottom: 20px;
+    }
+    .diff-card h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .diff-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+    }
+
+    /* ===== CONTATO / CTA ===== */
+    .contato { background: var(--bg-light); }
+    .contato-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .contato-info h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+    .contato-info > p {
+      color: var(--text-medium);
+      margin-bottom: 36px;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .contato-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contato-channel {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .contato-channel:hover { transform: translateX(8px); box-shadow: var(--shadow-md); }
+    .contato-channel .cc-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .cc-icon.green { background: rgba(11,107,79,0.1); color: var(--primary); }
+    .cc-icon.yellow { background: rgba(245,166,35,0.15); color: var(--accent); }
+    .cc-icon.blue { background: rgba(37,99,235,0.1); color: #2563EB; }
+    .cc-icon.purple { background: rgba(139,92,246,0.1); color: #8B5CF6; }
+    .contato-channel .cc-text strong {
+      display: block;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .contato-channel .cc-text span {
+      color: var(--text-light);
+      font-size: 0.8rem;
+    }
+    .contato-form {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+    }
+    .contato-form h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-medium);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      background: var(--bg-light);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(11,107,79,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--primary-dark);
+      color: rgba(255,255,255,0.7);
+      padding: 60px 60px 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+    .footer-brand .logo img { height: 40px; }
+    .footer-brand .logo span { font-size: 1rem; font-weight: 700; color: var(--white); }
+    .footer-brand p { font-size: 0.875rem; line-height: 1.7; max-width: 280px; }
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--accent-light); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); }
+    .whatsapp-float i { font-size: 30px; color: white; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; text-align: center; }
+      .hero-image { display: none; }
+      .hero h1 { font-size: 2.8rem; }
+      .hero-buttons { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .sobre-grid { grid-template-columns: 1fr; gap: 40px; }
+      .mvv-grid { grid-template-columns: 1fr; gap: 20px; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .diff-grid { grid-template-columns: 1fr; }
+      .contato-wrapper { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 80px 24px; }
+      .hero { padding-top: 80px; }
+      .hero-content { padding: 0 24px; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero-subtitle { font-size: 1rem; }
+      .hero-stats { flex-direction: column; gap: 20px; align-items: center; }
+      .hero-stat { text-align: center; }
+      .section-title { font-size: 1.8rem; }
+      .sobre-features { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr; }
+      .sobre-image .experience-badge { right: 16px; bottom: 16px; }
+      .contato-form { padding: 28px 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      nav { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--primary-dark); flex-direction: column; justify-content: center; align-items: center; gap: 28px; z-index: 999; }
+      nav.active { display: flex; }
+      nav a { font-size: 1.2rem; color: var(--white) !important; }
+      .menu-toggle { display: flex; }
+      header { padding: 0 24px; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.8rem; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <a href="#" class="logo">
+      <img src="logo.png" alt="Santa Luzia Distribuidora">
+      <span>Santa Luzia<br><small style="font-size:0.65rem;font-weight:400;opacity:0.8">Distribuidora</small></span>
+    </a>
+    <nav id="nav">
+      <a href="#sobre">Quem Somos</a>
+      <a href="#mvv">Missão</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#contato">Contato</a>
+      <a href="https://www.santaluziadist.com.br/" class="btn-header-blue" target="_blank" rel="noopener noreferrer"><i class="ph ph-storefront"></i>Loja Virtual</a>
+      <a href="https://wa.me/5591992944871?text=Olá! Gostaria de saber mais sobre os produtos da Santa Luzia Distribuidora." class="btn-header" target="_blank">WhatsApp</a>
+    </nav>
+    <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-shape green"></div>
+    <div class="hero-bg-shape yellow"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <i class="ph ph-truck"></i>
+          Entregas para todo o Brasil
+        </div>
+        <h1>Nutrição Clínica com <span class="highlight">Qualidade</span> e Compromisso</h1>
+        <p class="hero-subtitle">Distribuidora especializada em fórmulas nutricionais, leites especiais e produtos para nutrição clínica. Atendimento a hospitais, farmácias e órgãos públicos.</p>
+        <div class="hero-buttons">
+          <a href="#contato" class="btn-primary">
+            <i class="ph ph-whatsapp-logo"></i>
+            Fale Conosco
+          </a>
+          <a href="#produtos" class="btn-secondary">
+            <i class="ph ph-arrow-right"></i>
+            Ver Produtos
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="number">4+</div>
+            <div class="label">Anos de operação</div>
+          </div>
+          <div class="hero-stat">
+            <div class="number">100%</div>
+            <div class="label">Produtos registrados ANVISA</div>
+          </div>
+          <div class="hero-stat">
+            <div class="number">Norte</div>
+            <div class="label">Região de cobertura</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="banner-nutricionista.png" alt="Nutrição Clínica Santa Luzia">
+        <div class="floating-card card-1">
+          <div class="fc-icon green"><i class="ph ph-shield-check"></i></div>
+          <div class="fc-text"><strong>ANVISA</strong><span>Produtos certificados</span></div>
+        </div>
+        <div class="floating-card card-2">
+          <div class="fc-icon yellow"><i class="ph ph-package"></i></div>
+          <div class="fc-text"><strong>Entrega Rápida</strong><span>Região Norte</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="section sobre" id="sobre">
+    <div class="sobre-grid">
+      <div class="sobre-image reveal-left">
+        <img src="banner-nutricionista.png" alt="Sobre a Santa Luzia">
+        <div class="experience-badge">
+          <div class="number">4+</div>
+          <div class="text">Anos no<br>mercado</div>
+        </div>
+      </div>
+      <div class="sobre-content reveal-right">
+        <div class="section-tag"><i class="ph ph-info"></i> Quem Somos</div>
+        <h2>Referência em nutrição clínica na região Norte</h2>
+        <p>A Santa Luzia Distribuidora LTDA nasceu com o propósito de levar produtos de nutrição de alta qualidade para quem mais precisa. Com sede em Mocajuba, no Pará, atendemos hospitais, unidades de saúde, farmácias e órgãos públicos em toda a região Norte do Brasil.</p>
+        <p>Nossa especialização em fórmulas nutricionais e leites especiais nos permite oferecer um atendimento técnico e humanizado — entendendo a necessidades de cada cliente e entregando com pontualidade e segurança.</p>
+        <div class="sobre-features">
+          <div class="sobre-feature"><i class="ph ph-check-circle"></i><span>Produtos ANVISA</span></div>
+          <div class="sobre-feature"><i class="ph ph-check-circle"></i><span>Atendimento humanizado</span></div>
+          <div class="sobre-feature"><i class="ph ph-check-circle"></i><span>Entrega pontual</span></div>
+          <div class="sobre-feature"><i class="ph ph-check-circle"></i><span>Licitações públicas</span></div>
+          <div class="sobre-feature"><i class="ph ph-check-circle"></i><span>E-commerce 24h</span></div>
+          <div class="sobre-feature"><i class="ph ph-check-circle"></i><span>WhatsApp direto</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSÃO VISÃO VALORES -->
+  <section class="section mvv" id="mvv">
+    <div class="section-header reveal">
+      <div class="section-tag"><i class="ph ph-target"></i> Nossa Essência</div>
+      <h2 class="section-title">O que nos <span class="accent">move</span></h2>
+      <p class="section-subtitle">Conheça os princípios que guiam cada decisão e cada entrega da Santa Luzia Distribuidora.</p>
+    </div>
+    <div class="mvv-grid">
+      <div class="mvv-card reveal" style="transition-delay: 0.1s">
+        <div class="mvv-icon"><i class="ph ph-rocket-launch"></i></div>
+        <h3>Missão</h3>
+        <p>Fornecer produtos de nutrição clínica com qualidade, segurança e pontualidade, contribuindo para a saúde e o bem-estar dos pacientes e das instituições de saúde que servimos na região Norte do Brasil.</p>
+      </div>
+      <div class="mvv-card reveal" style="transition-delay: 0.2s">
+        <div class="mvv-icon"><i class="ph ph-eye"></i></div>
+        <h3>Visão</h3>
+        <p>Ser a distribuidora de referência em nutrição clínica na região Norte do Brasil, reconhecida pela qualidade dos produtos, pelo atendimento humanizado e pelo compromisso com as entregas.</p>
+      </div>
+      <div class="mvv-card reveal" style="transition-delay: 0.3s">
+        <div class="mvv-icon"><i class="ph ph-heart"></i></div>
+        <h3>Valores</h3>
+        <p>Compromisso com a vida · Qualidade sem desculpas · Confiabilidade na entrega · Transparência em tudo · Atendimento humanizado · Ética e compliance</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section class="section produtos" id="produtos">
+    <div class="section-header reveal">
+      <div class="section-tag"><i class="ph ph-packet"></i> Nossos Produtos</div>
+      <h2 class="section-title">Portfólio completo para <span class="accent">nutrição clínica</span></h2>
+      <p class="section-subtitle">Produtos registrados na ANVISA, desenvolvidos para atender às necessidades de pacientes e profissionais de saúde.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal-scale">
+        <span class="product-badge">Mais vendido</span>
+        <img src="produto_5ba8b9776735e55ecf14d57ed1bd2e05-instb48o6l.jpg" alt="Dieta Enteral">
+        <div class="product-info">
+          <h4>Dieta Enteral Adulto</h4>
+          <p>Fórmulas para alimentação enteral de pacientes adultos, uso hospitalar e home care.</p>
+        </div>
+      </div>
+      <div class="product-card reveal-scale" style="transition-delay: 0.1s">
+        <img src="produto_af9f1d6f1425d0e939f341214f36f07b-cfs9gw4dmm.jpg" alt="Fórmulas Nutricionais">
+        <div class="product-info">
+          <h4>Fórmulas Nutricionais</h4>
+          <p>Produtos para suprir necessidades nutricionais específicas em recuperação.</p>
+        </div>
+      </div>
+      <div class="product-card reveal-scale" style="transition-delay: 0.2s">
+        <img src="produto_3ad7b0805371e92edaed98e010a0836a-djc18fyxsk.jpg" alt="Leites Especiais">
+        <div class="product-info">
+          <h4>Leites Especiais</h4>
+          <p>Leites infantis, para intolerância e fórmulas proteicas diferenciadas.</p>
+        </div>
+      </div>
+      <div class="product-card reveal-scale" style="transition-delay: 0.3s">
+        <span class="product-badge">Em destaque</span>
+        <img src="banner-nutricionista.png" alt="Suplementos">
+        <div class="product-info">
+          <h4>Suplementos Alimentares</h4>
+          <p>Suplementação nutricional para pacientes com déficit calórico ou proteico.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="section diferenciais" id="diferenciais">
+    <div class="section-header reveal">
+      <div class="section-tag"><i class="ph ph-star"></i> Por que nos escolher</div>
+      <h2 class="section-title">Nossos <span style="color:var(--accent-light)">Diferenciais</span></h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,0.7)">O que faz da Santa Luzia a escolha certa para suas compras em nutrição clínica.</p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card reveal" style="transition-delay: 0.1s">
+        <div class="diff-icon"><i class="ph ph-first-aid"></i></div>
+        <h4>Especialização</h4>
+        <p>Não somos distribuidora geral. Somos especialistas em nutrição clínica, o que gera confiança com gestores de saúde.</p>
+      </div>
+      <div class="diff-card reveal" style="transition-delay: 0.2s">
+        <div class="diff-icon"><i class="ph ph-whatsapp-logo"></i></div>
+        <h4>Atendimento Direto</h4>
+        <p>Canal WhatsApp disponível — resposta rápida, sem burocracia, com pessoas que entendem do assunto.</p>
+      </div>
+      <div class="diff-card reveal" style="transition-delay: 0.3s">
+        <div class="diff-icon"><i class="ph ph-storefront"></i></div>
+        <h4>E-commerce 24h</h4>
+        <p>Loja virtual funcionando 24 horas para pedidos. Browse, peça e acompanhe tudo online.</p>
+      </div>
+      <div class="diff-card reveal" style="transition-delay: 0.4s">
+        <div class="diff-icon"><i class="ph ph-file-search"></i></div>
+        <h4>Licitações</h4>
+        <p>Capacidade técnica e documentação regular para participar de processos públicos com tranquilidade.</p>
+      </div>
+      <div class="diff-card reveal" style="transition-delay: 0.5s">
+        <div class="diff-icon"><i class="ph ph-shield-check"></i></div>
+        <h4>Produtos Regulamentados</h4>
+        <p>100% dos produtos com registro ANVISA, garantindo segurança para as instituições.</p>
+      </div>
+      <div class="diff-card reveal" style="transition-delay: 0.6s">
+        <div class="diff-icon"><i class="ph ph-map-pin"></i></div>
+        <h4>Cobertura Regional</h4>
+        <p>Atuação consolidada na região Norte, com logística própria para entregas pontuais.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="section contato" id="contato">
+    <div class="section-header reveal">
+      <div class="section-tag"><i class="ph ph-chat-circle-dots"></i> Contato</div>
+      <h2 class="section-title">Fale com a <span class="accent">Santa Luzia</span></h2>
+      <p class="section-subtitle">Estamos prontos para atender você. Escolha o canal que preferir.</p>
+    </div>
+    <div class="contato-wrapper">
+      <div class="contato-info reveal-left">
+        <h2>Precisa de produtos para nutrição clínica?</h2>
+        <p>Entre em contato pelo canal de sua preferência. Nossa equipe está pronta para ajudá-lo com orçamentos, dúvidas e pedidos.</p>
+        <div class="contato-channels">
+          <a href="https://wa.me/5591992944871?text=Olá! Gostaria de saber mais sobre os produtos da Santa Luzia Distribuidora." class="contato-channel" target="_blank">
+            <div class="cc-icon green"><i class="ph ph-whatsapp-logo"></i></div>
+            <div class="cc-text"><strong>WhatsApp</strong><span>(91) 99294-4871 — Clique para iniciar</span></div>
+          </a>
+          <a href="tel:+5591992944871" class="contato-channel">
+            <div class="cc-icon yellow"><i class="ph ph-phone"></i></div>
+            <div class="cc-text"><strong>Telefone</strong><span>(91) 99294-4871 — Segunda a Sexta, 8h às 18h</span></div>
+          </a>
+          <a href="mailto:santaluziadistribuidoraltda@gmail.com" class="contato-channel">
+            <div class="cc-icon blue"><i class="ph ph-envelope"></i></div>
+            <div class="cc-text"><strong>E-mail</strong><span>santaluziadistribuidoraltda@gmail.com</span></div>
+          </a>
+          <a href="https://www.santaluziadist.com.br" class="contato-channel" target="_blank">
+            <div class="cc-icon purple"><i class="ph ph-globe"></i></div>
+            <div class="cc-text"><strong>Loja Virtual</strong><span>www.santaluziadist.com.br — Compre 24h</span></div>
+          </a>
+        </div>
+      </div>
+      <div class="contato-form reveal-right">
+        <h3>Envie sua mensagem</h3>
+        <form onsubmit="handleForm(event)">
+          <div class="form-group">
+            <label>Nome completo</label>
+            <input type="text" placeholder="Seu nome" required>
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" placeholder="seu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>WhatsApp</label>
+            <input type="tel" placeholder="(91) 99999-9999">
+          </div>
+          <div class="form-group">
+            <label>Mensagem</label>
+            <textarea placeholder="Como podemos ajudar?"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="ph ph-paper-plane-tilt"></i>
+            Enviar mensagem
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <img src="logo.png" alt="Santa Luzia">
+          <span>Santa Luzia Distribuidora</span>
+        </a>
+        <p>Distribuidora especializada em fórmulas nutricionais, leites especiais e produtos para nutrição clínica na região Norte do Brasil.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#sobre">Quem Somos</a></li>
+          <li><a href="#mvv">Missão</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Canais</h4>
+        <ul>
+          <li><a href="https://wa.me/5591992944871" target="_blank">WhatsApp</a></li>
+          <li><a href="tel:+5591992944871">Telefone</a></li>
+          <li><a href="mailto:santaluziadistribuidoraltda@gmail.com">E-mail</a></li>
+          <li><a href="https://www.santaluziadist.com.br" target="_blank">Loja Virtual</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="https://www.santaluziadist.com.br/privacy-policy" target="_blank">Política de Privacidade</a></li>
+          <li><a href="https://www.santaluziadist.com.br/terms-of-service" target="_blank">Termos de Uso</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Santa Luzia Distribuidora LTDA — CNPJ: 44.919.742/0001-90</span>
+      <span>Feito com cuidado no Pará 🌿</span>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/5591992944871?text=Olá! Gostaria de saber mais sobre os produtos." class="whatsapp-float" target="_blank">
+    <i class="ph ph-whatsapp-logo"></i>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Header scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu toggle
+    function toggleMenu() {
+      const nav = document.getElementById('nav');
+      const toggle = document.getElementById('menuToggle');
+      nav.classList.toggle('active');
+      toggle.classList.toggle('active');
+    }
+
+    // Close menu on link click
+    document.querySelectorAll('#nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('nav').classList.remove('active');
+        document.getElementById('menuToggle').classList.remove('active');
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 72;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Form handler
+    function handleForm(e) {
+      e.preventDefault();
+      const name = e.target.querySelector('input[type="text"]').value;
+      const msg = `Olá! Meu nome é ${name}. Gostaria de entrar em contato com a Santa Luzia Distribuidora.`;
+      window.open(`https://wa.me/5591992944871?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
